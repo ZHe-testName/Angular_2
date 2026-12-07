@@ -1,16 +1,22 @@
 <app-header />
 
 <main>
-  <div class="content">
-    <ul id="users">
+  <ul id="users">
+    @for (user of users; track user.id) {
       <li>
         <app-user
-          [id]="users[0].id"
-          [avatar]="users[0].avatar"
-          [name]="users[0].name"
+          [user]="user"
+          [selected]="user.id === selectedUser?.id"
           (select)="onSelectUser($event)"
         />
       </li>
-    </ul>
-  </div>
+    }
+  </ul>
+
+  @if (selectedUser) {
+    <app-tasks [user]="selectedUser" />
+  }
+  @else {
+    <p id="fallback">Select the user to see their tasks!</p>
+  }
 </main>

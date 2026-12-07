@@ -1,11 +1,13 @@
 import { Component, computed, EventEmitter, input, Input, output, Output, signal } from '@angular/core';
 
 import { DUMMY_USERS } from '../dummy-users';
+import { type DummyUser } from './user.model';
+import { AppCard } from '../shared/card/card';
 
 const getRandomIndex = (length: number): number => Math.floor(Math.random() * length)
 
 @Component({
-  imports: [],
+  imports: [AppCard],
   selector: 'app-user',
   styleUrl: './user.css',
   templateUrl: './user.html',
@@ -26,9 +28,11 @@ export class AppUser {
   // }
 
   // we have a several ways to using props state management, like Inputs below...
-  @Input({ required: true }) id!: string;
-  @Input({ required: true }) avatar!: string;
-  @Input({ required: true }) name!: string;
+  // @Input({ required: true }) id!: string;
+  // @Input({ required: true }) avatar!: string;
+  // @Input({ required: true }) name!: string;
+  @Input({ required: true }) user!: DummyUser;
+  @Input({ required: true }) selected!: boolean;
 
   // ...or like signal inputs below
   // .required is the sane thing as in previous example above
@@ -43,7 +47,7 @@ export class AppUser {
 
   // For Inputs
   get imagePath() {
-    return `assets/users/${this.avatar}`;
+    return `assets/users/${this.user.avatar}`;
   }
 
   // for inputs
@@ -51,6 +55,6 @@ export class AppUser {
 
   onUserSelect() {
     // emitting event
-    this.select.emit(this.id);
+    this.select.emit(this.user.id);
   }
 }

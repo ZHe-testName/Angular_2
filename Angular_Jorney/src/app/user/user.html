@@ -1,13 +1,16 @@
-<div>
-  <button (click)="onUserSelect()">
+<app-card>
+  <button
+    [class.active]="selected"
+    (click)="onUserSelect()"
+  >
     <!-- For Zone state management -->
     <!-- <img [src]="imagePath()" [alt]="currentUser().name">
 
     <span>{{ currentUser().name }}</span> -->
 
     <!-- Props receiving -->
-     <img [src]="imagePath" [alt]="name">
+     <img [src]="imagePath" [alt]="user?.name">
 
-    <span>{{ name }}</span>
+    <span>{{ user?.name }}</span>
   </button>
-</div>
+</app-card>

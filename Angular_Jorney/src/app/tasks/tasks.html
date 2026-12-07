@@ -1,0 +1,31 @@
+@if (isTaskCreating) {
+  <app-new-task
+    [userId]="user.id"
+    (cancel)="onTaskCreatingCancel()"
+  />
+}
+
+<section id="tasks">
+  <header>
+    <h2>{{ user?.name }}'s Tasks</h2>
+
+    <menu>
+      <button (click)="onStartNewTaskCreating()">Add Task</button>
+    </menu>
+  </header>
+
+  @if (currentTasks.length) {
+    <ul>
+      @for (task of currentTasks; track task.id) {
+        <li>
+          <app-task 
+            [task]="task"
+          />
+        </li>
+      }
+    </ul>
+  }
+  @else {
+    <p>There no tasks yet.</p>
+  }
+</section>

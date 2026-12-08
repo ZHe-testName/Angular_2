@@ -1,0 +1,24 @@
+<app-dashboard-item
+  title="Support Tickets"
+  imgSrc="list.png"
+  imgAlt="A list of items"
+>
+  <div class="wrap">
+    <ul>
+      @for (ticket of tickets; track ticket.id) {
+        <li>
+          <app-ticket
+            [data]="ticket"
+            (close)="onCloseTicket(ticket.id)"
+          />
+        </li>
+      } @empty {
+        <p>No tickets available!</p>
+      }
+    </ul>
+
+    <div id="new-ticket">
+      <app-new-ticket (add)="onAdd($event)" />
+    </div>
+  </div>
+</app-dashboard-item>
